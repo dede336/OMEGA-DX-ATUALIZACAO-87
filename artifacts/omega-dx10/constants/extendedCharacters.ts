@@ -1,4 +1,4 @@
-import { Character, CHARACTERS, EVOLUTIONS, ALTERNATE_EVOLUTIONS, HARDCODED_CUSTOM_ALTERNATE_EVOLUTIONS } from './gameData';
+import { Character, CHARACTERS, EVOLUTIONS, ALTERNATE_EVOLUTIONS, HARDCODED_CUSTOM_ALTERNATE_EVOLUTIONS, SACRIFICE_DROPS } from './gameData';
 import CHARACTER_IMAGES from './characterImages';
 
 interface CustomCharacterEntry extends Character {
@@ -42,6 +42,29 @@ export interface CustomDigimonRaw {
 // e.g. "Omnimon" in the DB is the same Digimon as base "omegamon"
 const CHAR_NAME_ALIASES: Record<string, string> = {
   'omnimon': 'omegamon',
+};
+
+// Spirit sacrifice drops: when a Frontier Warrior custom digimon is sacrificed,
+// it drops its corresponding Spirit piece (used for crafting / Susanoomon evolution).
+const SPIRIT_SACRIFICE_DROPS_BY_NAME: Record<string, { itemId: string; chance: number }[]> = {
+  'Agnimon':          [{ itemId: 'spirit_humano_fogo',      chance: 1.0 }],
+  'BurningGreymon':   [{ itemId: 'spirit_besta_fogo',       chance: 1.0 }],
+  'Kazemon':          [{ itemId: 'spirit_humano_vento',     chance: 1.0 }],
+  'Zephyrmon':        [{ itemId: 'spirit_besta_vento',      chance: 1.0 }],
+  'Beetlemon':        [{ itemId: 'spirit_humano_raio',      chance: 1.0 }],
+  'MetalKabuterimon': [{ itemId: 'spirit_besta_raio',       chance: 1.0 }],
+  'Lobomon':          [{ itemId: 'spirit_humano_luz',       chance: 1.0 }],
+  'KendoGarurumon':   [{ itemId: 'spirit_besta_luz',        chance: 1.0 }],
+  'Kumamon':          [{ itemId: 'spirit_humano_gelo',      chance: 1.0 }],
+  'Korikakumon':      [{ itemId: 'spirit_besta_gelo',       chance: 1.0 }],
+  'Loweemon':         [{ itemId: 'spirit_humano_escuridao', chance: 1.0 }],
+  'KaiserLeomon':     [{ itemId: 'spirit_besta_escuridao',  chance: 1.0 }],
+  'Ranamon':          [{ itemId: 'spirit_humano_agua',      chance: 1.0 }],
+  'Calmaramon':       [{ itemId: 'spirit_besta_agua',       chance: 1.0 }],
+  'Grumblemon':       [{ itemId: 'spirit_humano_terra',     chance: 1.0 }],
+  'Gigasmon':         [{ itemId: 'spirit_besta_terra',      chance: 1.0 }],
+  'Arbormon':         [{ itemId: 'spirit_humano_madeira',   chance: 1.0 }],
+  'Petaldramon':      [{ itemId: 'spirit_besta_madeira',    chance: 1.0 }],
 };
 
 // Build a name→id lookup for base CHARACTERS (computed once per module load)
@@ -186,6 +209,24 @@ export function loadCustomCharacters(chars: CustomDigimonRaw[], apiUrl: string) 
   // These are added AFTER the clearing loop so they always survive reloads.
   for (const [key, val] of Object.entries(HARDCODED_CUSTOM_ALTERNATE_EVOLUTIONS)) {
     ALTERNATE_EVOLUTIONS[key] = val;
+  }
+
+  // Inject spirit sacrifice drops for Frontier Warriors by name
+  // Remove any previously injected spirit drops before re-injecting
+  for (const charName of Object.keys(SPIRIT_SACRIFICE_DROPS_BY_NAME)) {
+    for (const [id, drops] of Object.entries(SACRIFICE_DROPS)) {
+      if (id.startsWith('custom_') && drops.length > 0 &&
+          SPIRIT_SACRIFICE_DROPS_BY_NAME[charName]?.some(d => drops[0]?.itemId === d.itemId)) {
+        delete (SACRIFICE_DROPS as Record<string, unknown>)[id];
+      }
+    }
+  }
+  for (const c of chars) {
+    if (!c.name) continue;
+    const spiritDrops = SPIRIT_SACRIFICE_DROPS_BY_NAME[c.name];
+    if (spiritDrops) {
+      (SACRIFICE_DROPS as Record<string, { itemId: string; chance: number }[]>)[c.id] = spiritDrops;
+    }
   }
 }
 

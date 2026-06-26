@@ -1382,6 +1382,26 @@ export const ITEM_NAMES: Record<string, string> = {
   piece_taikyoku_feather: 'Fragmento da Pena Taikyoku',
   black_digitron:         'Black Digitron 🖤',
   piece_black_digitron:   'Fragmento do Black Digitron',
+  // ── Espíritos Lendários do Frontier ──────────────────────────────────────────
+  spirit_humano_fogo:       'Spirit Humano do Fogo 🔥',
+  spirit_besta_fogo:        'Spirit Besta do Fogo 🔥',
+  spirit_humano_vento:      'Spirit Humano do Vento 💨',
+  spirit_besta_vento:       'Spirit Besta do Vento 💨',
+  spirit_humano_raio:       'Spirit Humano do Raio ⚡',
+  spirit_besta_raio:        'Spirit Besta do Raio ⚡',
+  spirit_humano_luz:        'Spirit Humano da Luz ✨',
+  spirit_besta_luz:         'Spirit Besta da Luz ✨',
+  spirit_humano_gelo:       'Spirit Humano do Gelo ❄️',
+  spirit_besta_gelo:        'Spirit Besta do Gelo ❄️',
+  spirit_humano_escuridao:  'Spirit Humano da Escuridão 🌑',
+  spirit_besta_escuridao:   'Spirit Besta da Escuridão 🌑',
+  spirit_humano_agua:       'Spirit Humano da Água 💧',
+  spirit_besta_agua:        'Spirit Besta da Água 💧',
+  spirit_humano_terra:      'Spirit Humano da Terra 🌍',
+  spirit_besta_terra:       'Spirit Besta da Terra 🌍',
+  spirit_humano_madeira:    'Spirit Humano da Madeira 🌿',
+  spirit_besta_madeira:     'Spirit Besta da Madeira 🌿',
+  spirit_conjunto_lendario: 'Conjunto dos Espíritos Lendários 🌟',
 };
 
 // Characters that can be scanned (encountered as enemies in battle)
@@ -2243,6 +2263,29 @@ export const CRAFT_RECIPES: CraftRecipe[] = [
     resultItemId: 'tenis_corrida',
     resultItemName: 'Tênis de Corrida',
     resultRarity: 'RARE',
+  },
+  // ── Conjunto dos Espíritos Lendários: 8 espíritos não-fogo → Susanoomon ─────
+  {
+    pieceId: 'spirit_humano_vento',
+    pieceName: 'Spirit Humano do Vento',
+    pieceDescription: 'Obtido sacrificando Kazemon. Colete todos os 8 espíritos não-fogo para forjar o Conjunto Lendário e evoluir KaiserGreymon para Susanoomon.',
+    pieceIcon: 'wind',
+    pieceColor: '#22d3ee',
+    requiredCount: 1,
+    bitsCost: 0,
+    pieceRequirements: [
+      { pieceId: 'spirit_humano_vento',     count: 1, pieceName: 'Spirit Humano do Vento',     pieceIcon: 'wind',     pieceColor: '#22d3ee' },
+      { pieceId: 'spirit_humano_raio',      count: 1, pieceName: 'Spirit Humano do Raio',      pieceIcon: 'zap',      pieceColor: '#facc15' },
+      { pieceId: 'spirit_humano_luz',       count: 1, pieceName: 'Spirit Humano da Luz',       pieceIcon: 'sun',      pieceColor: '#fde68a' },
+      { pieceId: 'spirit_humano_gelo',      count: 1, pieceName: 'Spirit Humano do Gelo',      pieceIcon: 'cloud',    pieceColor: '#93c5fd' },
+      { pieceId: 'spirit_humano_escuridao', count: 1, pieceName: 'Spirit Humano da Escuridão', pieceIcon: 'moon',     pieceColor: '#7c3aed' },
+      { pieceId: 'spirit_humano_agua',      count: 1, pieceName: 'Spirit Humano da Água',      pieceIcon: 'droplet',  pieceColor: '#38bdf8' },
+      { pieceId: 'spirit_humano_terra',     count: 1, pieceName: 'Spirit Humano da Terra',     pieceIcon: 'triangle', pieceColor: '#a16207' },
+      { pieceId: 'spirit_humano_madeira',   count: 1, pieceName: 'Spirit Humano da Madeira',   pieceIcon: 'feather',  pieceColor: '#4ade80' },
+    ],
+    resultItemId: 'spirit_conjunto_lendario',
+    resultItemName: 'Conjunto dos Espíritos Lendários 🌟',
+    resultRarity: 'ULTRA',
   },
   // ── Chaos Brain drops: piece_caos ────────────────────────────────────────
   {

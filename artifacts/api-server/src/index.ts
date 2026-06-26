@@ -1,7 +1,7 @@
 import { createServer } from "http";
 import app from "./app";
 import { logger } from "./lib/logger";
-import { seedAccounts, seedCustomDigimons, seedCharacterOverrides, activateAllSeededDigimons, deactivateLegacyEntries, syncImagesFromFolder, fixDigimonRarities, deactivateDuplicateEntries } from "./seed.js";
+import { seedAccounts, seedCustomDigimons, seedCharacterOverrides, activateAllSeededDigimons, deactivateLegacyEntries, syncImagesFromFolder, fixDigimonRarities, deactivateDuplicateEntries, seedSpiritItems } from "./seed.js";
 import { inicializadorSistema } from "./lib/systemAccounts.js";
 import { initSocket } from "./lib/socket.js";
 
@@ -24,6 +24,7 @@ async function main() {
   await seedCustomDigimons();
   await seedCharacterOverrides();
   await syncImagesFromFolder();
+  await seedSpiritItems();
   await activateAllSeededDigimons();
   await deactivateLegacyEntries();
   await deactivateDuplicateEntries();
