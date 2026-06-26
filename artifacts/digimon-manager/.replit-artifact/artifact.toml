@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/digimon-manager/"
+title = "Gerenciador de Digimons"
+version = "1.0.0"
+id = "artifacts/digimon-manager"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/digimon-manager/" ]
+localPort = 8080
+
+[services.development]
+run = "pnpm --filter @workspace/digimon-manager run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/digimon-manager", "run", "build" ]
+publicDir = "artifacts/digimon-manager/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "8080"
+BASE_PATH = "/digimon-manager/"
