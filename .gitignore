@@ -53,3 +53,11 @@ ZipFile.zip
 # Build artifacts (regenerated automatically)
 static-build/
 /attached_assets/
+
+# Seed images — armazenadas no banco de dados, não precisam de controle de versão
+artifacts/api-server/src/seeds/images/
+
+# Arquivos temporários / soltos
+*.gif
+*.png
+colorir.js

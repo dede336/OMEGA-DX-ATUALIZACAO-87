@@ -197,7 +197,7 @@ const HEAD_RIGHT = [
   ['n','n','b','b','b','b','n'],
 ];
 
-const LEGS: Record<string, string[][][]> = {
+const LEGS: Record<string, string[][]> = {
   neutral: [
     ['n','l','l','n','l','l','n'],
     ['n','l','l','n','l','l','n'],

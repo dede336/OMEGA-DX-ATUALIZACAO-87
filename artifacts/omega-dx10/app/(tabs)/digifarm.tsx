@@ -1718,12 +1718,13 @@ export default function DigifarmScreen() {
         </View>
 
           {/* Moldura azul — fundo transparente */}
-          <Image
-            source={FARM_FRAME}
-            style={{ position: 'absolute', top: 0, left: 0, width: viewW, height: frameH, zIndex: 10 }}
-            resizeMode="stretch"
-            pointerEvents="none"
-          />
+          <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, width: viewW, height: frameH, zIndex: 10 }}>
+            <Image
+              source={FARM_FRAME}
+              style={{ width: viewW, height: frameH }}
+              resizeMode="stretch"
+            />
+          </View>
 
         </View>{/* fim do wrapper mapa+slots+moldura */}
 

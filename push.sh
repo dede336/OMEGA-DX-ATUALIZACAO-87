@@ -1,9 +1,6 @@
 #!/bin/bash
-TOKEN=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
+TOKEN=SEU_TOKEN_AQUI
 REMOTE=https://dede336:$TOKEN@github.com/dede336/OMEGA.git
-
-echo "Desativando LFS..."
-git lfs uninstall
 
 echo "Configurando usuario..."
 git config user.email "dede336@users.noreply.github.com"
